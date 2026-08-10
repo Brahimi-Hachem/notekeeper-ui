@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: notekeeper-ui
+    env: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: API_URL
+        value: http://127.0.0.1:8000
