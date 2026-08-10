@@ -8,7 +8,7 @@ from datetime import datetime
 import streamlit as st
 from src.ui_components import render_auth_card, render_header, note_card, TOKENS
 
-DEFAULT_API_URL = st.secrets.get("API_URL") or os.environ.get("API_URL") or "http://127.0.0.1:8000"
+DEFAULT_API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000")
 PAGES = ["Register", "Login", "Dashboard", "Notes", "Tags"]
 
 
