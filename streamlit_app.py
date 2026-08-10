@@ -8,7 +8,7 @@ from datetime import datetime
 import streamlit as st
 from src.ui_components import render_auth_card, render_header, note_card, TOKENS
 
-DEFAULT_API_URL = st.secrets.get("API_URL") or os.environ.get("API_URL") or "http://127.0.0.1:8000"
+DEFAULT_API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000")
 PAGES = ["Register", "Login", "Dashboard", "Notes", "Tags"]
 
 
@@ -139,7 +139,7 @@ def register_page():
             if status == 201:
                 show_success("Registration succeeded. You can now log in.")
                 st.session_state.page = "Login"
-                st.experimental_rerun()
+                st.rerun()
             else:
                 show_error(f"Registration failed: {payload}")
 
@@ -175,7 +175,7 @@ def login_page():
                 st.session_state.user_email = email
                 st.session_state.page = "Dashboard"
                 show_success("Logged in successfully.")
-                st.experimental_rerun()
+                st.rerun()
             else:
                 show_error(f"Login failed: {payload}")
 
@@ -201,7 +201,7 @@ def create_note_form():
                 show_success("Note created successfully.")
                 st.session_state.new_title = ""
                 st.session_state.new_content = ""
-                st.experimental_rerun()
+                st.rerun()
             else:
                 show_error(f"Create note failed: {payload}")
 
@@ -233,13 +233,13 @@ def update_note_form():
         if status == 200:
             show_success("Note updated successfully.")
             clear_edit_state()
-            st.experimental_rerun()
+            st.rerun()
         else:
             show_error(f"Update failed: {payload}")
 
     if st.button("Cancel edit"):
         clear_edit_state()
-        st.experimental_rerun()
+        st.rerun()
 
 
 def format_timestamp(value: str | None) -> str:
@@ -267,10 +267,10 @@ def render_note_card(note: dict):
             st.session_state.edit_note_id = note["id"]
             st.session_state.edit_title = note.get("title", "")
             st.session_state.edit_content = note.get("content", "")
-            st.experimental_rerun()
+            st.rerun()
         if st.button("Delete", key=f"delete_{note['id']}"):
             st.session_state._delete_note = note["id"]
-            st.experimental_rerun()
+            st.rerun()
 
 
 def list_notes(filter_text: str = ""):
@@ -344,11 +344,11 @@ def tags_page():
         column = tag_columns[index % len(tag_columns)]
         if column.button(tag, key=f"tag_{tag}"):
             st.session_state.selected_tag = tag
-            st.experimental_rerun()
+            st.rerun()
 
     if st.button("Show all tags", key="clear_selected_tag"):
         st.session_state.selected_tag = "All"
-        st.experimental_rerun()
+        st.rerun()
 
     if selected_tag != "All":
         st.info(f"Showing notes tagged: {selected_tag}")
@@ -376,7 +376,7 @@ def delete_note(note_id):
     if status == 200:
         show_success("Note deleted successfully.")
         clear_edit_state()
-        st.experimental_rerun()
+        st.rerun()
     else:
         show_error(f"Delete failed: {payload}")
 
@@ -395,7 +395,7 @@ def notes_page():
             st.session_state.selected_tag = "All"
             clear_edit_state()
             st.session_state.page = "Login"
-            st.experimental_rerun()
+            st.rerun()
 
     search = st.text_input("Search notes", key="search_notes")
 
@@ -463,7 +463,7 @@ def app():
             st.session_state.selected_tag = "All"
             clear_edit_state()
             st.session_state.page = "Login"
-            st.experimental_rerun()
+            st.rerun()
     else:
         st.sidebar.info("Not logged in")
 
