@@ -8,7 +8,7 @@ from datetime import datetime
 import streamlit as st
 from src.ui_components import render_auth_card, render_header, note_card, TOKENS
 
-DEFAULT_API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000")
+DEFAULT_API_URL = st.secrets.get("API_URL") or os.environ.get("API_URL") or "http://127.0.0.1:8000"
 PAGES = ["Register", "Login", "Dashboard", "Notes", "Tags"]
 
 
@@ -450,7 +450,8 @@ def app():
     st.session_state.page = st.sidebar.radio("Menu", nav, index=default_index)
 
     st.sidebar.divider()
-    st.sidebar.text_input("Backend API URL", value=st.session_state.api_url, key="api_url")
+    st.sidebar.markdown("**Backend API URL**")
+    st.sidebar.markdown(f"<small>{st.session_state.api_url}</small>", unsafe_allow_html=True)
     st.sidebar.divider()
 
     if st.session_state.token:
