@@ -14,4 +14,5 @@ COPY . .
 
 EXPOSE 8501
 
-CMD ["uv", "run", "streamlit", "run", "streamlit_app.py", "--server.port", "8501", "--server.headless", "true", "--server.enableCORS", "false"]
+# Use the runtime $PORT provided by Render (falls back to 8501 if not set)
+CMD ["sh", "-c", "streamlit run streamlit_app.py --server.port ${PORT:-8501} --server.headless true --server.enableCORS false"]
