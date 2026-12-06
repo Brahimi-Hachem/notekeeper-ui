@@ -853,9 +853,7 @@ When changing UI behavior that depends on the API, test both repositories togeth
 
 # License
 
-No license has currently been declared for this repository.
-
-Until a license is added, treat the source code as **all rights reserved**.
+MIT. See [LICENSE](LICENSE).
 
 ---
 
