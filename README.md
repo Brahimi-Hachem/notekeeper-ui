@@ -13,7 +13,7 @@ The frontend and backend are intentionally maintained as separate repositories a
 
 ---
 
-## 🌐 Live Application
+## Live Application
 
 ### Try NoteKeeper
 
@@ -31,7 +31,7 @@ The live application connects to the deployed NoteKeeper API.
 
 ---
 
-## 🔗 Repositories
+## Repositories
 
 | Component | Repository |
 | --- | --- |
@@ -40,7 +40,7 @@ The live application connects to the deployed NoteKeeper API.
 
 ---
 
-# ✨ Features
+# Features
 
 The current UI provides:
 
@@ -53,7 +53,7 @@ The current UI provides:
 - Note editing
 - Note deletion
 - Note search/filtering
-- Tag-oriented navigation UI
+- Tags view (derived from note data; the API has no tags field yet, see Tags below)
 - Logout
 - Responsive Streamlit layout
 - Backend URL configuration through `API_URL`
@@ -65,7 +65,7 @@ The UI does not connect directly to PostgreSQL. All persistent data access goes 
 
 ---
 
-# 🏗️ Architecture
+# Architecture
 
 ```text
 ┌──────────────────────────────┐
@@ -101,7 +101,7 @@ for protected API requests.
 
 ---
 
-# 🧰 Tech Stack
+# Tech Stack
 
 | Layer | Technology |
 | --- | --- |
@@ -120,35 +120,17 @@ The project currently requires Python `>=3.12,<3.13` and Streamlit `>=1.61.1`.
 
 ---
 
-# 🚀 Quick Start
+# Quick Start
 
-There are three practical ways to use the UI:
+Three ways to use the UI, each described below:
 
-### Option 1 — Use the deployed application
-
-No installation required.
-
-Open:
-
-```text
-https://notekeeper-ui-13kz.onrender.com/
-```
-
-### Option 2 — Run the UI locally against the deployed API
-
-This is the easiest local frontend setup.
-
-### Option 3 — Run the complete application locally
-
-Run the FastAPI backend and PostgreSQL locally, then point the Streamlit UI to:
-
-```text
-http://127.0.0.1:8000
-```
+1. Use the deployed application.
+2. Run the UI locally against the deployed API.
+3. Run the complete stack locally.
 
 ---
 
-# 🌍 Option 1 — Use the Live Application
+# Option 1 — Use the Live Application
 
 Open:
 
@@ -178,7 +160,7 @@ No local Python installation or database is required.
 
 ---
 
-# 💻 Option 2 — Run the UI Locally with the Deployed API
+# Option 2 — Run the UI Locally with the Deployed API
 
 This is useful if you want to work on the frontend without running PostgreSQL or FastAPI locally.
 
@@ -244,7 +226,7 @@ http://localhost:8501
 
 ---
 
-# 🧪 Option 3 — Run the Complete Stack Locally
+# Option 3 — Run the Complete Stack Locally
 
 For full local development, run:
 
@@ -352,7 +334,7 @@ http://localhost:8501
 
 ---
 
-# ⚙️ Configuration
+# Configuration
 
 The frontend uses one main environment variable:
 
@@ -372,7 +354,7 @@ The Streamlit application reads this value at startup.
 
 ---
 
-# ☁️ Render Deployment
+# Render Deployment
 
 The UI is deployed as a Docker-based Render web service.
 
@@ -416,7 +398,7 @@ If you are deploying your own backend as well, set `API_URL` to your backend's p
 
 ---
 
-# 🔐 Authentication Flow
+# Authentication Flow
 
 The UI does not authenticate directly against PostgreSQL.
 
@@ -450,7 +432,7 @@ Logging out clears the token from the session state.
 
 ---
 
-# 📝 Notes Workflow
+# Notes Workflow
 
 After authentication, the UI communicates with the following backend endpoints:
 
@@ -484,7 +466,7 @@ It searches both:
 
 ---
 
-# 🏷️ Tags
+# Tags
 
 The UI includes a Tags view and can derive tag information from note data when available.
 
@@ -506,16 +488,15 @@ If tags become a first-class backend feature, the UI can be updated to use dedic
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
 ```text
 notekeeper-ui/
-├── .agents/
-│   └── skills/
 ├── .streamlit/
 ├── design/
 ├── src/
-│   └── ui_components/
+│   ├── __init__.py
+│   └── ui_components.py
 ├── .env.example
 ├── .gitignore
 ├── Dockerfile
@@ -527,7 +508,7 @@ notekeeper-ui/
 
 ---
 
-# 🎨 UI Structure
+# UI Structure
 
 The application currently exposes these views:
 
@@ -546,7 +527,7 @@ The sidebar changes automatically based on whether an access token exists in the
 
 ---
 
-# 🧪 Local Development
+# Local Development
 
 Run the application:
 
@@ -569,7 +550,7 @@ streamlit run streamlit_app.py
 
 ---
 
-# 🧹 Code Quality
+# Code Quality
 
 The project uses Ruff.
 
@@ -593,7 +574,7 @@ ruff format --check .
 
 ---
 
-# 🐳 Docker
+# Docker
 
 Build the image:
 
@@ -629,7 +610,7 @@ docker run --rm \
 
 ---
 
-# 🔧 Troubleshooting
+# Troubleshooting
 
 ## The UI cannot connect to the API
 
@@ -744,7 +725,7 @@ st.experimental_rerun()
 
 ---
 
-# 🔒 Security
+# Security
 
 The frontend does not contain database credentials.
 
@@ -771,7 +752,7 @@ For production use:
 
 ---
 
-# 🔄 Frontend ↔ Backend Compatibility
+# Frontend ↔ Backend Compatibility
 
 The UI depends on the NoteKeeper API contract.
 
@@ -807,7 +788,7 @@ Logout
 
 ---
 
-# 📌 Current Project Status
+# Current Project Status
 
 - [x] Streamlit application
 - [x] Separate frontend repository
@@ -845,7 +826,7 @@ Potential next steps include:
 
 ---
 
-# 🤝 Contributing
+# Contributing
 
 1. Fork the repository.
 2. Create a branch:
@@ -870,7 +851,7 @@ When changing UI behavior that depends on the API, test both repositories togeth
 
 ---
 
-# 📄 License
+# License
 
 No license has currently been declared for this repository.
 
